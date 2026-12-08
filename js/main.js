@@ -8,9 +8,9 @@ import accumulation from './chapters/02-accumulation.js';
 import revolution from './chapters/03-revolution.js';
 import work from './chapters/07-work.js';
 import flux from './chapters/08-flux.js';
-import anatomy from './chapters/09-anatomy.js';
+import gauss from './chapters/09-gauss.js';
 
-const CHAPTERS = [riemann, accumulation, revolution, work, flux, anatomy];
+const CHAPTERS = [riemann, accumulation, revolution, work, flux, gauss];
 const HERO_BG = 'flux';
 
 // ---------- math rendering ----------
