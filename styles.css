@@ -187,3 +187,19 @@ body.hero-mode .rail-step .name { display: none; }
 }
 
 .formula[hidden] { display: none; }
+
+/* ---------- blog layout ---------- */
+body.blog-mode { --panel-w: min(680px, 50vw); }
+body.blog-mode .panel { padding: 34px 40px 60px; font-size: 16px; line-height: 1.7; }
+body.blog-mode .panel h1 { font-size: 32px; }
+.intro h2 { font-size: 19px; margin: 28px 0 8px; color: var(--gold); letter-spacing: -0.2px; }
+.intro .lede { font-size: 17.5px; color: #e3e6fb; }
+.intro ul { padding-left: 20px; color: #cfd4f2; margin: 0 0 10px; }
+.intro li { margin-bottom: 4px; }
+.intro .katex-display { margin: 12px 0; overflow-x: auto; overflow-y: hidden; }
+.calc { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 14px; }
+.calc th, .calc td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.calc th { color: var(--muted); font-weight: 600; }
+.calc td:last-child { color: var(--gold); font-family: ui-monospace, monospace; white-space: nowrap; }
+.after { margin-bottom: 22px; }
+.after:empty { display: none; }

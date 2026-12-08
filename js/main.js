@@ -9,8 +9,9 @@ import revolution from './chapters/03-revolution.js';
 import work from './chapters/07-work.js';
 import flux from './chapters/08-flux.js';
 import gauss from './chapters/09-gauss.js';
+import riemannBlog from './chapters/10-riemann-blog.js';
 
-const CHAPTERS = [riemann, accumulation, revolution, work, flux, gauss];
+const CHAPTERS = [riemann, accumulation, revolution, work, flux, gauss, riemannBlog];
 const HERO_BG = 'flux';
 
 // ---------- math rendering ----------
@@ -193,6 +194,8 @@ function loadChapter(id, { asHero = false } = {}) {
     $('#formula').hidden = !ch.formula;
     $('#tip').innerHTML = ch.tip ? renderMathIn('<b>Try this.</b> ' + ch.tip) : '';
     $('#tip').hidden = !ch.tip;
+    $('#after').innerHTML = ch.after ? renderMathIn(ch.after) : '';
+    document.body.classList.toggle('blog-mode', ch.layout === 'blog');
     const prev = CHAPTERS[idx - 1], next = CHAPTERS[idx + 1];
     $('#prev').hidden = !prev; $('#next').hidden = !next;
     if (prev) { $('#prev').href = '#/' + prev.id; $('#prev').querySelector('span').textContent = prev.short; }
@@ -232,6 +235,7 @@ function route() {
   const known = CHAPTERS.some((c) => c.id === id);
   if (!known) {
     document.body.classList.add('hero-mode');
+    document.body.classList.remove('blog-mode');
     controls.autoRotate = true;
     loadChapter(HERO_BG, { asHero: true });
   } else {
