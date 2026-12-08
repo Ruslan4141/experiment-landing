@@ -1,11 +1,11 @@
-# experiment-landing
+# Integration, visualized
 
-A simple static landing page (plain HTML + CSS), deployed to Cloudflare Pages.
+Interactive 3D explainer for integration, step by step: Riemann sums, accumulation (FTC), volumes of revolution, line integrals (work), and surface integrals (flux).
 
-## Cloudflare Pages settings
+Plain static site: `index.html`, `styles.css`, ES modules in `js/`, with Three.js r170 and KaTeX loaded from jsDelivr. No build step.
 
-- Framework preset: None
-- Build command: (leave empty)
-- Build output directory: `/`
+Run locally: `python3 -m http.server` and open http://localhost:8000.
 
-Every push to `main` deploys to production; other branches get preview URLs.
+Keys: Space play · ←/→ chapters · R auto-rotate · H clean view (for screen recording).
+
+Deployed to Cloudflare Pages project `experiment-landing` by direct upload.
