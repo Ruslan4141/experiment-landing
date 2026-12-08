@@ -3,46 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Experiment</title>
-  <meta name="description" content="An experimental landing page deployed on Cloudflare Pages.">
+  <title>Integration, visualized</title>
+  <meta name="description" content="Interactive 3D visualizations of integration, step by step: Riemann sums, accumulation, volumes, double and triple integrals, line integrals, flux, Stokes and the divergence theorem.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0e1f'/><text x='32' y='47' font-size='44' text-anchor='middle' fill='%23ffd166' font-family='serif' font-style='italic'>∫</text></svg>">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
   <link rel="stylesheet" href="styles.css">
+  <script src="vendor/katex/katex.min.js"></script>
+  <script type="importmap">
+    { "imports": {
+        "three": "./vendor/three/three.module.min.js",
+        "three/addons/": "./vendor/three/addons/"
+    } }
+  </script>
 </head>
-<body>
-  <header class="nav">
-    <span class="logo">◆ Experiment</span>
-    <a class="nav-link" href="#features">Features</a>
+<body class="hero-mode">
+  <header class="topbar">
+    <a class="brand" href="#"><span class="glyph">∫</span> Integration, <em>visualized</em></a>
+    <nav id="rail" class="rail" aria-label="Chapters"></nav>
   </header>
 
-  <main>
-    <section class="hero">
-      <p class="eyebrow">Now live on the edge</p>
-      <h1>Ship ideas faster.</h1>
-      <p class="lead">A tiny static page, built in a repo and deployed to Cloudflare Pages on every push. No build step, no framework, just HTML and CSS.</p>
-      <div class="actions">
-        <a class="btn primary" href="#features">See how it works</a>
-        <a class="btn ghost" href="https://pages.cloudflare.com/" rel="noopener">Cloudflare Pages</a>
+  <div class="stage">
+    <div id="viewport" class="viewport">
+      <div class="toolbar">
+        <button id="btn-rotate" title="Auto-rotate (R)">⟳ <span>Rotate</span></button>
+        <button id="btn-reset" title="Reset camera">⌖ <span>Reset view</span></button>
+        <button id="btn-clean" title="Clean view for recording (H)">▢ <span>Clean view</span></button>
+        <button id="btn-shot" title="Save PNG of the canvas">⤓ <span>PNG</span></button>
       </div>
-    </section>
+      <div class="hint">Drag to orbit · scroll to zoom · right-drag to pan</div>
+    </div>
 
-    <section id="features" class="features">
-      <article class="card">
-        <h2>Push to deploy</h2>
-        <p>Every commit to <code>main</code> goes live automatically. Other branches get their own preview URL.</p>
-      </article>
-      <article class="card">
-        <h2>Global by default</h2>
-        <p>Served from Cloudflare's network, close to every visitor, with HTTPS included.</p>
-      </article>
-      <article class="card">
-        <h2>Zero config</h2>
-        <p>No build command. The repo root is the site, so editing <code>index.html</code> is all it takes.</p>
-      </article>
-    </section>
-  </main>
+    <aside id="panel" class="panel">
+      <p id="kicker" class="kicker"></p>
+      <h1 id="title"></h1>
+      <div id="intro" class="intro"></div>
+      <div id="formula" class="formula"></div>
+      <div id="controls" class="controls"></div>
+      <div id="readouts" class="readouts"></div>
+      <p id="tip" class="tip"></p>
+      <nav class="pager">
+        <a id="prev" class="btn ghost" href="#">← <span></span></a>
+        <a id="next" class="btn primary" href="#"><span></span> →</a>
+      </nav>
+      <p class="keys">Keys: <kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> chapters · <kbd>R</kbd> rotate · <kbd>H</kbd> clean view</p>
+    </aside>
+  </div>
 
-  <footer class="footer">
-    <p>An experiment. Built <span id="year"></span>.</p>
-  </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <section id="hero" class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Interactive steps · rendered live in 3D</p>
+      <h1>Integration,<br><em>visualized.</em></h1>
+      <p class="lead">Start with rectangles under a curve. End with fluid flowing through curved surfaces. Every idea in between is a scene you can rotate, slide and play.</p>
+      <div class="actions">
+        <a class="btn primary big" href="#/riemann">Start with step 1 →</a>
+      </div>
+      <ol id="hero-list" class="hero-list"></ol>
+    </div>
+  </section>
+
+  <noscript><p class="noscript">This site needs JavaScript and WebGL to draw its 3D scenes.</p></noscript>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
