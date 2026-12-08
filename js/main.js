@@ -64,6 +64,10 @@ function resize() {
   renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
   labelRenderer.setSize(w, h);
   camera.aspect = w / Math.max(1, h);
+  // In blog layout the scene is full-bleed behind the text: shift its centre into the free space on the left.
+  const blog = document.body.classList.contains('blog-mode') && !document.body.classList.contains('clean') && window.innerWidth > 860;
+  if (blog) camera.setViewOffset(w, h, (document.getElementById('panel').offsetWidth || 0) * 0.5, 0, w, h);
+  else camera.clearViewOffset();
   camera.updateProjectionMatrix();
 }
 new ResizeObserver(resize).observe(viewport);
@@ -196,6 +200,7 @@ function loadChapter(id, { asHero = false } = {}) {
     $('#tip').hidden = !ch.tip;
     $('#after').innerHTML = ch.after ? renderMathIn(ch.after) : '';
     document.body.classList.toggle('blog-mode', ch.layout === 'blog');
+    resize();
     const prev = CHAPTERS[idx - 1], next = CHAPTERS[idx + 1];
     $('#prev').hidden = !prev; $('#next').hidden = !next;
     if (prev) { $('#prev').href = '#/' + prev.id; $('#prev').querySelector('span').textContent = prev.short; }
@@ -236,6 +241,7 @@ function route() {
   if (!known) {
     document.body.classList.add('hero-mode');
     document.body.classList.remove('blog-mode');
+    resize();
     controls.autoRotate = true;
     loadChapter(HERO_BG, { asHero: true });
   } else {
@@ -249,7 +255,7 @@ window.addEventListener('hashchange', route);
 // toolbar
 $('#btn-rotate').addEventListener('click', (e) => { e.currentTarget.classList.toggle('on'); controls.autoRotate = e.currentTarget.classList.contains('on'); });
 $('#btn-reset').addEventListener('click', () => current && setCamera(current.chapter.camera));
-$('#btn-clean').addEventListener('click', () => document.body.classList.toggle('clean'));
+$('#btn-clean').addEventListener('click', () => { document.body.classList.toggle('clean'); resize(); });
 $('#btn-shot').addEventListener('click', () => {
   renderer.render(scene, camera);
   const a = document.createElement('a');
@@ -259,12 +265,12 @@ $('#btn-shot').addEventListener('click', () => {
 });
 window.addEventListener('keydown', (e) => {
   if (e.target.matches('input, textarea')) return;
-  if (e.key === 'h' || e.key === 'H') document.body.classList.toggle('clean');
+  if (e.key === 'h' || e.key === 'H') { document.body.classList.toggle('clean'); resize(); }
   if (e.key === 'r' || e.key === 'R') $('#btn-rotate').click();
   if (e.key === ' ' && current && current.players[0]) { e.preventDefault(); const p = current.players[0]; p.running ? p.stop() : p.start(); }
   if (e.key === 'ArrowRight' && !$('#next').hidden && !document.body.classList.contains('hero-mode')) location.hash = $('#next').getAttribute('href');
   if (e.key === 'ArrowLeft' && !$('#prev').hidden && !document.body.classList.contains('hero-mode')) location.hash = $('#prev').getAttribute('href');
-  if (e.key === 'Escape') document.body.classList.remove('clean');
+  if (e.key === 'Escape') { document.body.classList.remove('clean'); resize(); }
 });
 
 // ---------- loop ----------
