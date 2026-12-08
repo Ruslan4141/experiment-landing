@@ -2,7 +2,7 @@
 
 Interactive 3D explainer for integration, step by step: Riemann sums, accumulation (FTC), volumes of revolution, line integrals (work), and surface integrals (flux).
 
-Plain static site: `index.html`, `styles.css`, ES modules in `js/`, and vendored Three.js r170 + KaTeX in `vendor/`. No build step.
+Plain static site: `index.html`, `styles.css`, ES modules in `js/`, with Three.js r170 and KaTeX loaded from jsDelivr. No build step.
 
 Run locally: `python3 -m http.server` and open http://localhost:8000.
 

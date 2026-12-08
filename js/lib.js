@@ -1,6 +1,6 @@
 // Shared helpers for all chapters. World coordinates are math coordinates: z is up.
 import * as THREE from 'three';
-import { CSS2DObject } from 'three/addons/CSS2DRenderer.js';
+import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 export const PALETTE = {
   curve: 0xffd166,
