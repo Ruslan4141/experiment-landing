@@ -185,3 +185,5 @@ body.hero-mode .rail-step .name { display: none; }
   body.hero-mode .viewport { height: 100%; }
   body.hero-mode .hero { background: rgba(11, 14, 31, 0.72); }
 }
+
+.formula[hidden] { display: none; }
